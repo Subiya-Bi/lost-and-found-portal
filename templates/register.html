@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0fbff;   /* LIGHT BLUE BACKGROUND */
+        }
+
+        /* HEADER */
+        .header {
+            width: 100%;
+            background: #e6f7ff;
+            color: #0077b6;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 34px;
+            font-weight: bold;
+            border-bottom: 2px solid #b3e0ff;
+        }
+
+        .header p {
+            font-size: 16px;
+            margin-top: 5px;
+            font-weight: normal;
+        }
+
+        /* CENTER AREA */
+        .main {
+            height: calc(100vh - 120px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* REGISTER BOX */
+        .card {
+            background: white;
+            padding: 40px;
+            width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #0077b6;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #005f8a;
+        }
+
+        p {
+            margin-top: 15px;
+        }
+
+        a {
+            color: #0077b6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    🔍 Lost & Found Portal
+    <p>Create your account to get started</p>
+</div>
+
+<!-- CENTER CONTENT -->
+<div class="main">
+    <div class="card">
+        <h2>Register</h2>
+
+        <form method="POST">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already have an account? <a href="/">Login</a></p>
+    </div>
+</div>
+
+</body>
+</html>

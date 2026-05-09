@@ -1,0 +1,328 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #ffffff);
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #007BFF, #00c6ff);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+
+/* FLEX ROW (IMPORTANT FIX) */
+.row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* CARD (NO OVERLAP) */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+/* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* INPUTS */
+input, select, textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+    padding: 10px;
+    background: #1976d2;
+    color: white;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    width: 90%;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+
+/* ACTION BUTTONS (FIX FOR OVERLAP) */
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.actions a {
+    text-decoration: none;
+}
+
+.actions button {
+    width: auto;
+    padding: 10px 20px;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    width: 22%;
+    min-width: 150px;
+    text-align: center;
+}
+
+/* COLORS */
+.blue { background: #2196f3; }
+.orange { background: #ff9800; }
+.green { background: #4caf50; }
+.purple { background: #9c27b0; }
+
+/* IMAGE */
+img {
+    width: 120px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* MATCH BOX */
+.match-box {
+    background: #e8f5e9;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+    color: green;
+}
+
+/* ERROR */
+.error {
+    color: red;
+    text-align: center;
+}
+/* CENTER PAGE */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh;
+}
+
+/* DASHBOARD BOX */
+.dashboard-box {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* TITLE */
+.dashboard-box h2 {
+    margin-bottom: 10px;
+}
+
+/* BUTTON GROUP */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* BIG BUTTONS */
+.big-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    background: #1976d2;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.big-btn:hover {
+    background: #0d47a1;
+    transform: scale(1.03);
+}
+
+/* LOGOUT BUTTON */
+.logout {
+    background: #e53935;
+}
+
+.logout:hover {
+    background: #b71c1c;
+}
+/* LOGIN PAGE FIX */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* HORIZONTAL CARD */
+.horizontal-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 500px;
+    margin: 15px auto;
+    padding: 15px;
+}
+
+/* IMAGE BOX */
+.img-box img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+/* DETAILS */
+.details {
+    text-align: left;
+}
+.history-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* MAIN CONTAINER */
+.matches-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* MATCH CARD */
+.match-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 850px;
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* EACH SIDE */
+.item {
+    width: 35%;
+    text-align: center;
+}
+
+/* IMAGES */
+.item img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* CENTER PART */
+.center-info {
+    width: 25%;
+    text-align: center;
+}
+
+/* LOCATION */
+.location {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* MATCH BOX */
+.match-box {
+    background: #d4edda;
+    color: #155724;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* COLORS */
+.lost {
+    color: red;
+}
+
+.found {
+    color: green;
+}
+.location {
+    font-size: 16px;
+    color: #0369a1;
+    margin: 10px 0;
+}
+.center-info {
+    text-align: center;
+    font-weight: 500;
+}
+
+.center-info .location {
+    margin: 8px 0;
+}
+.approved {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.rejected {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.pending {
+    color: #f59e0b;
+    font-weight: bold;
+}

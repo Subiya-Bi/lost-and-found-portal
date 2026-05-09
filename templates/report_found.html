@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Found Item</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0fbff;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #0077b6;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            border-color: #007bff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+        .back-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #e6f7ff;
+    color: #0077b6;
+    padding: 6px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid #b3e0ff;
+    font-weight: 500;
+}
+
+.back-btn:hover {
+    background: #cceeff;
+}
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Report Found Item</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="text" name="item" placeholder="Item Name" required>
+            <a href="/dashboard" class="back-btn">Back</a>
+            <select name="cat" required>
+                <option value="">Select Category</option>
+                <option>Accessories</option>
+                <option>Electronics</option>
+                <option>Documents</option>
+                <option>Stationary</option>
+                <option>Others</option>
+            </select>
+
+            <input type="text" name="desc" placeholder="Description" required>
+            <input type="text" name="loc" placeholder="Location" required>
+            <input type="date" name="date" required>
+
+            <input type="file" name="image">
+
+            <button type="submit">Submit</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

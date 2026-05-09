@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matches</title>
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #eef6ff;
+        }
+
+        .header {
+            background: #d9f0ff;
+            padding: 18px;
+            text-align: center;
+            color: #0b3d91;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: #e6f7ff;
+            color: #0077b6;
+            padding: 6px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid #b3e0ff;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: #cceeff;
+        }
+
+        .matches-container {
+            width: 85%;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .match-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #d6e6f5;
+            transition: 0.2s;
+        }
+
+        .match-card:hover {
+            transform: scale(1.01);
+        }
+
+        .item {
+            width: 30%;
+            text-align: center;
+        }
+
+        .item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid #cfe5ff;
+        }
+
+        .lost {
+            color: #d9534f;
+        }
+
+        .found {
+            color: #28a745;
+        }
+
+        .center-info {
+            width: 35%;
+            text-align: center;
+        }
+
+        .location {
+            color: #5a7fa5;
+            font-size: 14px;
+        }
+
+        .status span {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .claim-btn {
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .claim-btn:hover {
+            background: #43a047;
+        }
+
+        .disabled-btn {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="/dashboard" class="back-btn">← Back</a>
+
+<div class="header">
+    🔗 Matching Results
+</div>
+
+<div class="matches-container">
+
+{% for row in data %}
+<div class="match-card">
+
+    <!-- LOST -->
+    <div class="item">
+        <h3 class="lost">🔴 Lost Item</h3>
+        <p><strong>{{ row[1] }}</strong></p>
+        <img src="{{ url_for('static', filename='uploads/' + row[5]) }}">
+    </div>
+
+    <!-- CENTER -->
+    <div class="center-info">
+
+        <p class="location">📍 Lost at: {{ row[3] }}</p>
+        <p class="location">📍 Found at: {{ row[4] }}</p>
+
+        <p><b>Match:</b> {{ row[7] }}%</p>
+
+        <p class="status">
+            {% if row[8] == 'Pending' %}
+                <span style="background:#fff3cd; color:#856404;">🟠 Pending</span>
+
+            {% elif row[8] == 'Approved' %}
+                <span style="background:#d4edda; color:#155724;">🟢 Approved</span>
+
+            {% elif row[8] == 'Rejected' %}
+                <span style="background:#f8d7da; color:#721c24;">🔴 Rejected</span>
+
+            {% elif row[8] == 'Completed' %}
+                <span style="background:#d1ecf1; color:#0c5460;">🔵 Completed</span>
+
+            {% elif row[8] == 'Closed' %}
+                <span style="background:#e2e3e5; color:#383d41;">⚪ Closed</span>
+            {% endif %}
+        </p>
+
+        <!-- BUTTONS -->
+        {% if row[8] == 'Approved' %}
+            <a href="/claim/{{ row[0] }}">
+                <button class="claim-btn">Claim Item</button>
+            </a>
+
+        {% elif row[8] == 'Completed' %}
+            <button class="disabled-btn" style="background:#2196F3;">
+                Claimed
+            </button>
+
+            <br>
+
+            <!-- ✅ FIXED LINK -->
+            <a href="/view_contact/{{ row[0] }}">
+                <button class="claim-btn" style="background:#0b3d91;">
+                    View Contact Details
+                </button>
+            </a>
+
+        {% elif row[8] == 'Closed' %}
+            <button class="disabled-btn" style="background:gray;">
+                Not Available
+            </button>
+        {% endif %}
+
+    </div>
+
+    <!-- FOUND -->
+    <div class="item">
+        <h3 class="found">🟢 Found Item</h3>
+        <p><strong>{{ row[2] }}</strong></p>
+        <img src="{{ url_for('static', filename='uploads/' + row[6]) }}">
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<script>
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+</script>
+
+</body>
+</html>

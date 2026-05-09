@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Claim Details</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #eef6ff;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 420px;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: #0b3d91; }
+
+        .success {
+            color: green;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        hr { margin: 20px 0; }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>🎉 Item Claimed Successfully</h2>
+
+    <p><b>Item:</b> {{ data[4] }}</p>
+
+    <hr>
+
+    <h3>👤 Lost User</h3>
+    <p>{{ data[0] }}</p>
+    <p>{{ data[1] }}</p>
+
+    <h3>👤 Found User</h3>
+    <p>{{ data[2] }}</p>
+    <p>{{ data[3] }}</p>
+
+    <p class="success">
+        ✔ Contact each other and collect the item
+    </p>
+
+</div>
+
+</body>
+</html>

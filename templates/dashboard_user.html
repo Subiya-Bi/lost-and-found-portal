@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #eef6ff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(to right, #cfe9ff, #dcebff);
+            text-align: center;
+            padding: 22px;
+            border-bottom: 1px solid #bcdff5;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0b3d91;
+        }
+
+        .header h2 {
+            font-size: 20px;
+            font-weight: 500;
+            color: #1b5ea8;
+            margin-top: 6px;
+        }
+
+        /* LOGOUT BUTTON */
+        .logout-top {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+        }
+
+        .logout-top button {
+            padding: 8px 14px;
+            background: #ffdddd;
+            color: #8b0000;
+            border: 1px solid #f5bcbc;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .logout-top button:hover {
+            background: #ffcccc;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* DASHBOARD BOX */
+        .dashboard-box {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            width: 400px;
+            text-align: center;
+            border: 1px solid #d6e6f5;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .dashboard-box h2 {
+            margin-bottom: 8px;
+            color: #1b3c59;
+        }
+
+        .dashboard-box p {
+            margin-bottom: 22px;
+            color: #6b859c;
+            font-size: 14px;
+        }
+
+        /* BUTTONS */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .big-btn {
+            background: #d6ecff;
+            color: #0d2b45;
+            border: 1px solid #bcdff5;
+        }
+
+        .big-btn:hover {
+            background: #c4e4ff;
+            transform: translateY(-2px);
+        }
+
+        .notify {
+            background: #e0f0ff;
+            color: #0d2b45;
+            border: 1px solid #bcdff5;
+        }
+
+        .notify:hover {
+            background: #cfe8ff;
+            transform: translateY(-2px);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Lost and Found System</h1>
+    <h2>Welcome {{ session['name'] }}</h2>
+
+    <div class="logout-top">
+        <a href="/logout">
+            <button>Logout</button>
+        </a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <div class="dashboard-box">
+        <h2>User Dashboard</h2>
+        <p>Choose what you want to do:</p>
+
+        <div class="actions">
+            <a href="/lost">
+                <button class="big-btn">Report Lost Item</button>
+            </a>
+
+            <a href="/found">
+                <button class="big-btn">Report Found Item</button>
+            </a>
+
+            <a href="/matches">
+                <button class="big-btn">View Matches</button>
+            </a>
+
+            <a href="/history">
+                <button class="big-btn">View History</button>
+            </a>
+
+            <a href="/notifications">
+                <button class="notify">Notifications</button>
+            </a>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

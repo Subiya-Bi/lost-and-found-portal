@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0fbff;
+        }
+
+        /* HEADER */
+        .header {
+            width: 100%;
+            background: #e6f7ff;
+            color: #0077b6;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 34px;
+            font-weight: bold;
+            border-bottom: 2px solid #b3e0ff;
+        }
+
+        /* CENTER AREA */
+        .main {
+            height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* LOGIN BOX */
+        .login-box {
+            background: white;
+            padding: 40px;
+            width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* ERROR MESSAGE */
+        .error-msg {
+            background: #ffe0e0;
+            color: #d00000;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #007bff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .register-link {
+            margin-top: 15px;
+        }
+
+        .register-link a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        Lost & Found Smart System
+    </div>
+
+    <!-- CENTER CONTENT -->
+    <div class="main">
+        <div class="login-box">
+            <h2>Login</h2>
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+                <div class="error-msg">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <input type="email" name="email" placeholder="Enter Email" required>
+                <input type="password" name="password" placeholder="Enter Password" required>
+                <button type="submit">Login</button>
+            </form>
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="/register">Register</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

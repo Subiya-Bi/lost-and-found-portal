@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4fbff;
+        }
+
+        /* HEADER */
+        .header {
+            background: #d9f0ff;
+            color: #0369a1;
+            padding: 18px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        /* LOGOUT BUTTON */
+        .logout {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            background: white;
+            color: #0369a1;
+            padding: 5px 10px;
+            font-size: 13px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid #cce7f6;
+        }
+
+        .logout:hover {
+            background: #eaf6ff;
+        }
+
+        .container {
+            width: 85%;
+            margin: 60px auto;
+        }
+
+        /* BIG BOX */
+        .main-box {
+            background: white;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* ROW ALIGNMENT */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .card-stat {
+            background: #eaf6ff;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            font-size: 18px;
+            color: #0369a1;
+            border: 1px solid #d6ecf9;
+            transition: 0.2s;
+        }
+
+        .card-stat:hover {
+            background: #dff2ff;
+            transform: translateY(-3px);
+        }
+
+        .card-stat b {
+            display: block;
+            font-size: 28px;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Admin Dashboard
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+<div class="container">
+
+    <div class="main-box">
+
+        <div class="stats">
+
+            <a href="/admin/lost" class="card-link">
+                <div class="card-stat">
+                    Lost Items
+                    <b>{{ total_lost }}</b>
+                </div>
+            </a>
+
+            <a href="/admin/found" class="card-link">
+                <div class="card-stat">
+                    Found Items
+                    <b>{{ total_found }}</b>
+                </div>
+            </a>
+
+            <a href="/admin/matches" class="card-link">
+                <div class="card-stat">
+                    Matches
+                    <b>{{ total_matches }}</b>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

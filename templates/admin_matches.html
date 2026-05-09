@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matches</title>
+
+<style>
+    body {
+        font-family: Arial;
+        margin: 0;
+        background: #f4fbff;
+    }
+
+    .header {
+        background: #d9f0ff;
+        color: #0369a1;
+        text-align: center;
+        padding: 15px;
+        font-size: 24px;
+        font-weight: bold;
+        position: relative;
+    }
+
+    .back {
+        position: absolute;
+        left: 20px;
+        top: 15px;
+        background: #ffffff;
+        color: #0369a1;
+        padding: 5px 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        border: 1px solid #cce7f6;
+    }
+
+    .container {
+        width: 95%;
+        margin: 30px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #eaf6ff;
+        padding: 10px;
+        color: #0369a1;
+    }
+
+    td {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #eef3f7;
+    }
+
+    tr:hover {
+        background: #f7fbff;
+    }
+
+    /* LIGHT BLUE BUTTON */
+    .view-btn {
+        padding: 6px 12px;
+        background: #e0f2fe;
+        color: #0369a1;
+        border: 1px solid #bae6fd;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: 0.2s;
+    }
+
+    .view-btn:hover {
+        background: #bae6fd;
+    }
+
+    /* MODAL */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        padding-top: 100px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.7);
+    }
+
+    .modal-content {
+        display: block;
+        margin: auto;
+        max-width: 400px;
+        border-radius: 10px;
+    }
+
+    .close {
+        position: absolute;
+        top: 40px;
+        right: 60px;
+        color: white;
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+    .approved { color: #16a34a; font-weight: bold; }
+    .rejected { color: #dc2626; font-weight: bold; }
+    .pending { color: #f59e0b; font-weight: bold; }
+
+    .high { color: green; font-weight: bold; }
+    .medium { color: orange; font-weight: bold; }
+    .low { color: red; font-weight: bold; }
+
+    .action-btn {
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        margin: 2px;
+        display: inline-block;
+    }
+
+    .approve-btn {
+        background-color: #16a34a;
+        color: white;
+    }
+
+    .reject-btn {
+        background-color: #dc2626;
+        color: white;
+    }
+</style>
+
+<script>
+    function openModal(imgSrc) {
+        document.getElementById("modalImg").src = imgSrc;
+        document.getElementById("imageModal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("imageModal").style.display = "none";
+    }
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+    Matches
+    <a href="/admin/dashboard" class="back">Back</a>
+</div>
+
+<div class="container">
+    <table>
+        <tr>
+            <th>Lost By</th>
+            <th>Found By</th>
+            <th>Lost</th>
+            <th>Image</th>
+            <th>Found</th>
+            <th>Image</th>
+            <th>Match %</th>
+            <th>Status</th>
+        </tr>
+
+    {% for m in matches %}
+    <tr>
+        <td>{{ m[1] }}</td>
+        <td>{{ m[2] }}</td>
+
+        <td>{{ m[3] }}</td>
+
+        <!-- LOST IMAGE BUTTON -->
+        <td>
+            {% if m[4] %}
+            <button class="view-btn" onclick="openModal('/static/uploads/{{ m[4] }}')">
+                Lost Image
+            </button>
+            {% endif %}
+        </td>
+
+        <td>{{ m[5] }}</td>
+
+        <!-- FOUND IMAGE BUTTON -->
+        <td>
+            {% if m[6] %}
+            <button class="view-btn" onclick="openModal('/static/uploads/{{ m[6] }}')">
+                Found Image
+            </button>
+            {% endif %}
+        </td>
+
+        <td class="
+            {% if m[7] > 80 %}high
+            {% elif m[7] > 50 %}medium
+            {% else %}low
+            {% endif %}
+        ">
+            {{ m[7] }}%
+        </td>
+
+        <td class="
+            {% if m[8]=='Approved' %}approved
+            {% elif m[8]=='Rejected' %}rejected
+            {% else %}pending
+            {% endif %}
+        ">
+            {{ m[8] }} <br><br>
+
+            {% if m[8] == 'Pending' %}
+                <a href="/admin/approve/{{ m[0] }}" class="action-btn approve-btn">Approve</a>
+                <a href="/admin/reject/{{ m[0] }}" class="action-btn reject-btn">Reject</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+<!-- MODAL -->
+<div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+</body>
+</html>

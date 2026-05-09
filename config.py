@@ -1,0 +1,6 @@
+MYSQL_HOST = "localhost"
+MYSQL_USER = "root"
+MYSQL_PASSWORD = "root123"
+MYSQL_DB = "lost_found_portal"
+SECRET_KEY = "secret123"
+UPLOAD_FOLDER = "static/uploads"

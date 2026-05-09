@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Your History</h1>
+    <a href="/dashboard" class="back-btn">← Back</a>
+</div>
+
+<div class="container history-container">
+
+    {% for item in data %}
+    <div class="card horizontal-card">
+
+        <!-- IMAGE -->
+        <div class="img-box">
+            {% if item[3] %}
+                <img src="{{ url_for('static', filename='uploads/' + item[3]) }}">
+            {% else %}
+                <img src="{{ url_for('static', filename='default.png') }}">
+            {% endif %}
+        </div>
+
+        <!-- DETAILS -->
+        <div class="details">
+            <h3>{{ item[0] }} Item</h3>
+
+            <p><b>Name:</b> {{ item[1] }}</p>
+
+            <p><b>Location:</b> {{ item[2] }}</p>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+<style>
+.back-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #e6f7ff;
+    color: #0077b6;
+    padding: 6px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid #b3e0ff;
+    font-weight: 500;
+}
+
+.back-btn:hover {
+    background: #cceeff;
+}
+</style>
+
+</body>
+</html>

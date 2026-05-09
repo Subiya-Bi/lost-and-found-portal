@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Found Items</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4fbff;
+        }
+
+        .header {
+            background: #d9f0ff;
+            color: #0369a1;
+            text-align: center;
+            padding: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .back {
+            position: absolute;
+            left: 20px;
+            top: 15px;
+            background: #ffffff;
+            color: #0369a1;
+            padding: 5px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid #cce7f6;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #eaf6ff;
+            padding: 10px;
+            color: #0369a1;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #eef3f7;
+        }
+
+        img {
+            width: 70px;
+            border-radius: 5px;
+        }
+
+        tr:hover {
+            background: #f7fbff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Found Items
+    <a href="/admin/dashboard" class="back">Back</a>
+</div>
+
+<div class="container">
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Image</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>
+                {% if row[7] %}
+                <img src="{{ url_for('static', filename='uploads/' + row[7]|string) }}">
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>
